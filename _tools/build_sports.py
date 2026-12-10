@@ -126,7 +126,7 @@ def build(path):
     D = json.load(open(path, encoding="utf-8"))
     th = D["theme"]
     slug = D["slug"]
-    today = date(2026, 10, 22)
+    today = date.fromisoformat(D["accessed"][:10])
     all_items = [it for s in D["sections"] for it in s["items"]]
     upcoming = sorted([it for it in all_items if d(it.get("end", it["date"])) >= today], key=lambda it: it["date"])
     nxt = upcoming[0]
@@ -197,12 +197,12 @@ def build(path):
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>%(title)s — Schedule & Travel | GO2CUP</title>
+<title>%(seotitle)s</title>
 <meta name="description" content="%(tagline)s">
 <link rel="canonical" href="https://sportdgx.com/%(slug)s">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GO2CUP">
-<meta property="og:title" content="%(title)s">
+<meta property="og:title" content="%(seotitle)s">
 <meta property="og:description" content="%(tagline)s">
 <meta property="og:url" content="https://sportdgx.com/%(slug)s">
 <meta property="og:image" content="https://sportdgx.com/og-image.png">
@@ -270,18 +270,20 @@ def build(path):
 </body>
 </html>
 """ % {
-        "title": e(D["title"]), "tagline": e(D["tagline"]), "slug": slug, "bg": th["bg"],
+        "title": e(D["title"]), "seotitle": e(D.get("seo_title", D["title"] + " — Schedule & Travel | GO2CUP")), "tagline": e(D["tagline"]), "slug": slug, "bg": th["bg"],
         "ld": json.dumps(ld, indent=1, ensure_ascii=False), "vars": theme_vars, "css": CSS,
         "bar": sport_bar(slug + ".html"), "sport": e(D["sport"]),
         "nextdate": e(date_text(nxt)), "nexttitle": e(nxt["title"]), "nextplace": e(nxt.get("place", nxt.get("sub", ""))),
         "kc": ('<div class="kc"><b>From Kansas City:</b> %s</div>' % e(D["kc"])) if D.get("kc") else "",
         "sections": "".join(secs), "travel": travel, "adv": e(ADVERTISE),
-        "acc": "October 22, 2026", "sources": sources,
+        "acc": "%s %d, %d" % (["January","February","March","April","May","June","July","August","September","October","November","December"][d(D["accessed"][:10]).month-1], d(D["accessed"][:10]).day, d(D["accessed"][:10]).year), "sources": sources,
     }
     out = os.path.join(ROOT, slug + ".html")
     open(out, "w", encoding="utf-8").write(page)
     print("wrote %s.html (%d events, next: %s)" % (slug, len(all_items), nxt["title"]))
 
 
+only = set(sys.argv[1:])
 for p in sorted(glob.glob(os.path.join(ROOT, "data", "sports", "*.json"))):
-    build(p)
+    if not only or os.path.basename(p)[:-5] in only:
+        build(p)
