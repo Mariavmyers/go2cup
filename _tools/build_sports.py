@@ -287,3 +287,7 @@ only = set(sys.argv[1:])
 for p in sorted(glob.glob(os.path.join(ROOT, "data", "sports", "*.json"))):
     if not only or os.path.basename(p)[:-5] in only:
         build(p)
+
+# Apply the shared optional-script gates after writing generated pages.
+from consent_gate import protect_generated_pages
+protect_generated_pages()

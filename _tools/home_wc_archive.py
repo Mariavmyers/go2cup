@@ -119,3 +119,7 @@ for a, b in [
     s = s.replace(a, b)
 open(P, "w", encoding="utf-8").write(s)
 print("index.html updated")
+
+# Apply the shared optional-script gates after writing generated pages.
+from consent_gate import protect_generated_pages
+protect_generated_pages()

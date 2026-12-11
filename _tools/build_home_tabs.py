@@ -105,3 +105,7 @@ else:
     s = s.replace(anchor, block + "\n" + anchor)
 open(p, "w", encoding="utf-8").write(s)
 print("homepage tabs written:", len(cards))
+
+# Apply the shared optional-script gates after writing generated pages.
+from consent_gate import protect_generated_pages
+protect_generated_pages()
