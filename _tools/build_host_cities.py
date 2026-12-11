@@ -251,3 +251,7 @@ open(PAGE, "w", encoding="utf-8").write(s)
 print("host cities: %d city cards, %d Brazil cards, ticker: %s" % (len(CITIES), len(BRAZIL), " | ".join(tick)))
 for c in CITIES:
     print(" ", c[1], [(u[1], u[2], u[3]) for u in next_up(c)])
+
+# Apply the shared optional-script gates after writing generated pages.
+from consent_gate import protect_generated_pages
+protect_generated_pages()

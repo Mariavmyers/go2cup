@@ -137,3 +137,7 @@ if __name__ == "__main__":
     print("Google Form links left:", len(left), left)
     if "--hook" in sys.argv:
         set_hook(sys.argv[sys.argv.index("--hook") + 1])
+
+# Apply the shared optional-script gates after writing generated pages.
+from consent_gate import protect_generated_pages
+protect_generated_pages()

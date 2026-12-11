@@ -207,3 +207,7 @@ if __name__ == "__main__":
             html = html.replace('<meta name="theme-color"', '<meta name="robots" content="noindex">\n<meta name="theme-color"')
         open(os.path.join(ROOT, slug + ".html"), "w", encoding="utf-8").write(html)
         print("wrote", slug + ".html")
+
+# Apply the shared optional-script gates after writing generated pages.
+from consent_gate import protect_generated_pages
+protect_generated_pages()

@@ -359,3 +359,7 @@ for k, v in {"__LD__": json.dumps(ld, indent=1, ensure_ascii=False), "__CSS__": 
     page = page.replace(k, v)
 open(os.path.join(ROOT, "nfl.html"), "w", encoding="utf-8").write(page)
 print("wrote nfl.html: %d remaining games, %d teams, %d Chiefs events in JSON-LD" % (len(REMAINING), len(TEAMS), len(events)))
+
+# Apply the shared optional-script gates after writing generated pages.
+from consent_gate import protect_generated_pages
+protect_generated_pages()

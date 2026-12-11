@@ -154,3 +154,7 @@ s = re.sub(r'\n<style id="g2pub-sports-css">.*?</style>\n', "\n", s, flags=re.S)
 s = s.replace("</head>", extra_css + '<script type="application/ld+json" id="g2pub-ld">%s</script>\n</head>' % json.dumps(ld, ensure_ascii=False), 1)
 open(PAGE, "w", encoding="utf-8").write(s)
 print("news page: %d stories in %d sections" % (len(stories), len(sections)))
+
+# Apply the shared optional-script gates after writing generated pages.
+from consent_gate import protect_generated_pages
+protect_generated_pages()

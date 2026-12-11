@@ -527,3 +527,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Apply the shared optional-script gates after writing generated pages.
+from consent_gate import protect_generated_pages
+protect_generated_pages()
